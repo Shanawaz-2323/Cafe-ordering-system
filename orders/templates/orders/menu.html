@@ -1,0 +1,28 @@
+{% extends "orders/base.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+  <h1>Menu</h1>
+  {% for category in categories %}
+    <h2>{{ category.name }}</h2>
+    {% for item in category.items.all %}
+      {% if item.is_available %}
+        <a class="itemlink" href="{% url 'orders:item_detail' item.id %}">
+          <div class="row">
+            <div>
+              <strong>{{ item.name }}</strong>
+              {% if item.description %}<div class="muted">{{ item.description }}</div>{% endif %}
+            </div>
+            <div>₹{{ item.base_price }}</div>
+          </div>
+        </a>
+      {% else %}
+        <div class="row soldout">
+          <div><strong>{{ item.name }}</strong> <span class="muted">(sold out)</span></div>
+          <div>₹{{ item.base_price }}</div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% empty %}
+    <p>The menu is empty.</p>
+  {% endfor %}
+{% endblock %}

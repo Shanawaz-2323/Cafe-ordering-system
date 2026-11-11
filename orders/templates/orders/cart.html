@@ -1,0 +1,40 @@
+{% extends "orders/base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+  <h1>Your cart</h1>
+  {% for line in lines %}
+    <div class="row">
+      <div>
+        <strong>{{ line.name }}</strong>
+        {% if line.options %}<div class="muted">{{ line.options|join:", " }}</div>{% endif %}
+        {% if line.note %}<div class="muted">Note: {{ line.note }}</div>{% endif %}
+        <div class="muted">₹{{ line.unit_price }} each</div>
+        <form method="post" action="{% url 'orders:cart_update' line.index %}" style="margin-top:6px; display:flex; gap:8px;">
+          {% csrf_token %}
+          <input type="number" name="quantity" value="{{ line.quantity }}" min="1" max="{{ max_quantity }}">
+          <button class="secondary" type="submit">Update</button>
+        </form>
+        <form method="post" action="{% url 'orders:cart_update' line.index %}" style="margin-top:6px;">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="remove">
+          <button class="secondary" type="submit">Remove</button>
+        </form>
+      </div>
+      <div><strong>₹{{ line.line_total }}</strong></div>
+    </div>
+  {% empty %}
+    <p>Your cart is empty.</p>
+    <a class="btn full" href="{% url 'orders:menu' %}">Browse the menu</a>
+  {% endfor %}
+
+  {% if lines %}
+    <div class="row"><strong>Total</strong><strong>₹{{ total }}</strong></div>
+    <form method="post" action="{% url 'orders:place' %}" onsubmit="this.querySelector('button').disabled = true;">
+      {% csrf_token %}
+      <h2>Note for the kitchen <span class="muted">(optional)</span></h2>
+      <textarea name="note" rows="2" maxlength="300"></textarea>
+      <button class="full" type="submit">Place order</button>
+    </form>
+    <a class="btn secondary full" href="{% url 'orders:menu' %}">Add more items</a>
+  {% endif %}
+{% endblock %}

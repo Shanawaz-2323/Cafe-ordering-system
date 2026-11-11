@@ -1,0 +1,50 @@
+{% extends "orders/base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+  <h1>{{ item.name }} - ₹{{ item.base_price }}</h1>
+  {% if item.description %}<p class="muted">{{ item.description }}</p>{% endif %}
+
+  {% if item.is_available %}
+  <form method="post">
+    {% csrf_token %}
+    {% for g in groups %}
+      <h2>
+        {{ g.group.name }}
+        <span class="muted">
+          {% if g.group.is_required %}(required){% else %}(optional){% endif %}
+          {% if g.group.max_choices > 1 %}- up to {{ g.group.max_choices }}{% endif %}
+        </span>
+      </h2>
+      {% if g.group.max_choices == 1 %}
+        {% if not g.group.is_required %}
+          <label class="opt"><input type="radio" name="group_{{ g.group.id }}" value="" checked> None</label>
+        {% endif %}
+        {% for o in g.options %}
+          <label class="opt">
+            <input type="radio" name="group_{{ g.group.id }}" value="{{ o.id }}" {% if g.group.is_required and forloop.first %}required{% endif %}>
+            {{ o.name }} {% if o.price_delta %}<span class="muted">(+₹{{ o.price_delta }})</span>{% endif %}
+          </label>
+        {% endfor %}
+      {% else %}
+        {% for o in g.options %}
+          <label class="opt">
+            <input type="checkbox" name="group_{{ g.group.id }}" value="{{ o.id }}">
+            {{ o.name }} {% if o.price_delta %}<span class="muted">(+₹{{ o.price_delta }})</span>{% endif %}
+          </label>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+
+    <h2>Quantity</h2>
+    <input type="number" name="quantity" value="1" min="1" max="{{ max_quantity }}">
+
+    <h2>Note <span class="muted">(optional)</span></h2>
+    <textarea name="note" rows="2" maxlength="200" placeholder="e.g. less sugar"></textarea>
+
+    <button class="full" type="submit">Add to cart</button>
+  </form>
+  {% else %}
+    <p class="soldout">Sorry, this item is sold out right now.</p>
+  {% endif %}
+  <a class="btn secondary full" href="{% url 'orders:menu' %}">Back to menu</a>
+{% endblock %}

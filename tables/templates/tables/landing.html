@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu - {{ table.label }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; max-width: 600px; margin-inline: auto; }
+    h1 { font-size: 1.3rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.5rem; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    .item { display: flex; justify-content: space-between; padding: 8px 0; }
+    .soldout { color: #999; text-decoration: line-through; }
+  </style>
+</head>
+<body>
+  <h1>Welcome! You're at {{ table.label }}</h1>
+  {% for category in categories %}
+    <h2>{{ category.name }}</h2>
+    {% for item in category.items.all %}
+      <div class="item {% if not item.is_available %}soldout{% endif %}">
+        <span>{{ item.name }}{% if not item.is_available %} (sold out){% endif %}</span>
+        <span>₹{{ item.base_price }}</span>
+      </div>
+    {% endfor %}
+  {% empty %}
+    <p>The menu is empty.</p>
+  {% endfor %}
+</body>
+</html>

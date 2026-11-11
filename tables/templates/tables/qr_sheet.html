@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Table QR codes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #333; padding: 12px; text-align: center; break-inside: avoid; }
+    .card svg { width: 100%; height: auto; }
+    .label { font-size: 1.4rem; font-weight: 600; margin-top: 8px; }
+    .hint { font-size: 0.85rem; color: #555; }
+    @media print { .noprint { display: none; } }
+  </style>
+</head>
+<body>
+  <p class="noprint"><button onclick="window.print()">Print</button></p>
+  <div class="grid">
+    {% for card in cards %}
+      <div class="card">
+        {{ card.svg|safe }}
+        <div class="label">{{ card.table.label }}</div>
+        <div class="hint">{{ card.url }}</div>
+      </div>
+    {% empty %}
+      <p>No active tables yet. Add some in the admin.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "menu",
+    "tables",
+    "orders",
 ]
 
 MIDDLEWARE = [
@@ -127,3 +129,4 @@ MAILERS = {
 }
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+SITE_URL = env("SITE_URL", default="http://127.0.0.1:8000")

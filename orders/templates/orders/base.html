@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Order{% endblock %}</title>
+  {% block head %}{% endblock %}
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #faf7f2; color: #222; }
+    header { position: sticky; top: 0; background: #3b2a20; color: #fff; padding: 12px 16px;
+             display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+    header a { color: #fff; text-decoration: none; margin-left: 14px; }
+    main { max-width: 600px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.3rem; margin-top: 0; }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .muted { color: #777; font-size: 0.9rem; }
+    .soldout { color: #999; }
+    a.itemlink { color: inherit; text-decoration: none; }
+    .btn, button { background: #3b2a20; color: #fff; border: 0; border-radius: 8px; padding: 12px 18px;
+                   font-size: 1rem; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn.secondary, button.secondary { background: #e7ddd2; color: #3b2a20; }
+    .btn.full, button.full { width: 100%; margin-top: 12px; text-align: center; }
+    button:disabled { opacity: 0.5; }
+    input[type=number], textarea { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+    input[type=number] { width: 80px; }
+    label.opt { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+    .msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 10px; }
+    .msg.success { background: #dff0d8; } .msg.error { background: #f8d7da; } .msg.warning { background: #fff3cd; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e7ddd2; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  {% if table %}
+  <header>
+    <strong>{{ table.label }}</strong>
+    <nav>
+      <a href="{% url 'orders:menu' %}">Menu</a>
+      <a href="{% url 'orders:cart' %}">Cart ({{ cart_count }})</a>
+      <a href="{% url 'orders:order_list' %}">My orders</a>
+    </nav>
+  </header>
+  {% endif %}
+  <main>
+    {% for message in messages %}
+      <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

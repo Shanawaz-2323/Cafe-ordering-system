@@ -1,0 +1,19 @@
+{% extends "orders/base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+  <h1>My orders</h1>
+  {% for order in orders %}
+    <a class="itemlink" href="{% url 'orders:order_status' order.id %}">
+      <div class="row">
+        <div>
+          <strong>Order #{{ order.id }}</strong>
+          <div class="muted">{{ order.created_at|time:"H:i" }} · {{ order.items.count }} item line{{ order.items.count|pluralize }}</div>
+        </div>
+        <div><span class="badge">{{ order.get_status_display }}</span> ₹{{ order.total }}</div>
+      </div>
+    </a>
+  {% empty %}
+    <p>You haven't placed any orders yet.</p>
+  {% endfor %}
+  <a class="btn full" href="{% url 'orders:menu' %}">Back to menu</a>
+{% endblock %}

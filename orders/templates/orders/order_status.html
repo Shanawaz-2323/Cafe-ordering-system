@@ -1,0 +1,32 @@
+{% extends "orders/base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block head %}<meta http-equiv="refresh" content="10">{% endblock %}
+{% block content %}
+  <h1>Order #{{ order.id }}</h1>
+  <p>Status: <span class="badge">{{ order.get_status_display }}</span></p>
+  <p class="muted">This page refreshes automatically.</p>
+
+  {% for item in order.items.all %}
+    <div class="row">
+      <div>
+        {{ item.quantity }} × <strong>{{ item.name }}</strong>
+        {% if item.options.all %}
+          <div class="muted">{% for o in item.options.all %}{{ o.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        {% endif %}
+        {% if item.note %}<div class="muted">Note: {{ item.note }}</div>{% endif %}
+      </div>
+      <div>₹{{ item.line_total }}</div>
+    </div>
+  {% endfor %}
+  <div class="row"><strong>Total</strong><strong>₹{{ order.total }}</strong></div>
+  {% if order.note %}<p class="muted">Order note: {{ order.note }}</p>{% endif %}
+
+  {% if order.status == "received" %}
+    <form method="post" action="{% url 'orders:order_cancel' order.id %}"
+          onsubmit="return confirm('Cancel this order?');">
+      {% csrf_token %}
+      <button class="secondary full" type="submit">Cancel order</button>
+    </form>
+  {% endif %}
+  <a class="btn full" href="{% url 'orders:menu' %}">Order more</a>
+{% endblock %}
